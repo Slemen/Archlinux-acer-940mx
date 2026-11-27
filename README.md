@@ -14,7 +14,7 @@
 | **`chroot.sh`** | Настройка локалей и времени, ускорение `pacman`/`makepkg`, установка **KDE Plasma 6**, **`kdeconnect`**, графики Intel (`mesa`, `intel-media-driver`), ZRAM (`zstd`), автоснимков Btrfs в **Timeshift** (`10-timeshift-autosnap.hook`), лимита логов `journald` (150 МБ), твиков `sysctl` (**CAKE + BBR**, `split_lock_mitigate=0`, `max_map_count`), отключение энергосбережения Wi-Fi (`wifi.powersave = 2`), правила `udev` (`ntsync` + планировщик `mq-deadline` для SATA SSD), блокировка `iTCO_wdt`, `Numlock=on` для SDDM, поддержка USB-модемов (`ModemManager`), правила фаервола UFW для KDE Connect (`1714:1764/tcp,udp`), профиль Konsole **`Newbl1nk` (10pt)**, **`Fish`** (левый индикатор времени мин/сек), **`Starship`**, **`.nanorc`**, `yay-bin` и загрузчика GRUB. | Запускается автоматически из `base.sh` |
 | **`menu.sh`** | Интерактивное меню пост-установки с индикацией выполненных этапов `[✓]` и автоматическим подхватом локальных скриптов или загрузкой из репозитория. | Установленная система (пользователь) |
 | **`nvidia.sh`** | Установка проприетарных драйверов **`nvidia-580xx-dkms`** (AUR, поддержка архитектуры Maxwell / 940MX), **`nvidia-prime`** (`prime-run`), Vulkan, настройки Early KMS в `mkinitcpio`, параметров DRM в GRUB, служб сна и `nvidia.hook`. | Установленная система (пользователь) |
-| **`apps.sh`** | Установка игровых и повседневных программ (`steam`, `gamemode`, `libreoffice-fresh-ru`, `vlc`, `qbittorrent`, `yt-dlp`, `ffmpeg`), исключение Steam из KDE Baloo, создание врапперов **`nvgame`** (кэш шейдеров 10 ГБ) и **`nvgame-gl`** (режим OpenGL/WineD3D для игр с Vulkan 1.3), настройка PipeWire. | Установленная система (пользователь) |
+| **`apps.sh`** | Установка игровых и повседневных программ (`steam`, `gamemode`, `libreoffice-fresh-ru`, `vlc`, `vlc-plugins-all`, `qbittorrent`, `yt-dlp`, `ffmpeg`), исключение Steam из KDE Baloo, создание врапперов **`nvgame`** (кэш шейдеров 10 ГБ) и **`nvgame-gl`** (режим OpenGL/WineD3D для игр с Vulkan 1.3), настройка PipeWire. | Установленная система (пользователь) |
 | **`verify_arch.sh`** | Автоматическая диагностика всех **14 ключевых узлов** системы, включая проверку Btrfs и сжатия `zstd` на обоих дисках (`/` и `/home`). | Установленная система (пользователь) |
 
 ---
@@ -24,7 +24,7 @@
 ### 1. Базовая установка и KDE Plasma 6 (из Live-образа Arch Linux)
 Подключитесь к интернету (через `iwctl` или кабель) и запустите установщик (из локальной папки со скриптами или по сети):
 ```bash
-chmod +x base.sh && ./base.sh
+curl -fsSL https://slemen.github.io/Archlinux-acer-940mx/base.sh -o base.sh && chmod +x base.sh && ./base.sh
 ```
 
 #### Памятка по разметке дисков:

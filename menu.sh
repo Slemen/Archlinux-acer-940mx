@@ -11,7 +11,7 @@ CYAN='\033[0;36m'
 RED='\033[0;31m'
 NC='\033[0m'
 
-REPO_BASE="https://slemen.github.io/Archlinux"
+REPO_BASE="https://slemen.github.io/Archlinux-acer-940mx"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMP_DIR="/tmp/arch_slemen_post"
 

@@ -118,7 +118,7 @@ echo -e "${YELLOW}[6/6] Запуск chroot.sh...${NC}"
 if [[ -f "${SCRIPT_DIR}/chroot.sh" ]]; then
     cp "${SCRIPT_DIR}/chroot.sh" /mnt/root/chroot.sh
 else
-    curl -fsSL "https://slemen.github.io/Archlinux/chroot.sh?t=$(date +%s)" -o /mnt/root/chroot.sh
+    curl -fsSL "https://slemen.github.io/Archlinux-acer-940mx/chroot.sh?t=$(date +%s)" -o /mnt/root/chroot.sh
 fi
 chmod +x /mnt/root/chroot.sh
 arch-chroot /mnt /root/chroot.sh
